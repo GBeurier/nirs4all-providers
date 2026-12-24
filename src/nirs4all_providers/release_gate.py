@@ -1,6 +1,6 @@
 """Release gate for the provider read-slice boundary.
 
-The provider package can serve dataset metadata and repository pipeline config.
+The provider package can serve dataset metadata and recipe config.
 It cannot claim runtime execution, numerical parity, benchmark planning, or
 paper export. This gate checks that boundary explicitly and also makes missing
 optional sibling extras a hard diagnostic instead of a green skip.
@@ -27,7 +27,7 @@ __all__ = [
 
 _BACKING_MODULES = {
     "datasets": "nirs4all_datasets",
-    "repository": "nirs4all_repository",
+    "recipes": "nirs4all_recipes",
 }
 
 _EXECUTION_VERBS = frozenset({"execute", "evaluate", "fit", "predict", "replay", "run", "score", "train"})
@@ -104,7 +104,7 @@ class ProviderReleaseGateReport:
     def as_dict(self) -> dict[str, Any]:
         return {
             "ok": self.ok,
-            "boundary": "providers-serve-datasets-repository-only",
+            "boundary": "providers-serve-datasets-recipes-only",
             "rows": [row.as_dict() for row in self.rows],
             "diagnostics": [diagnostic.as_dict() for diagnostic in self.diagnostics],
         }
@@ -167,7 +167,7 @@ def build_report() -> ProviderReleaseGateReport:
                     code="execution_surface",
                     message=f"serves includes execution-like method(s): {', '.join(execution_like)}.",
                     mitigation=(
-                        "Provider surfaces may serve dataset metadata or repository config only. Rename or "
+                        "Provider surfaces may serve dataset metadata or recipe config only. Rename or "
                         "move runtime execution operations to a runtime/cluster provider."
                     ),
                 )
@@ -180,7 +180,7 @@ def render_text(report: ProviderReleaseGateReport) -> str:
     """Render a compact human-readable gate report."""
     status = "PASS" if report.ok else "FAIL"
     lines = [f"NIRS4ALL providers release gate: {status}"]
-    lines.append("Boundary: providers may serve datasets/repository metadata only; they may not execute.")
+    lines.append("Boundary: providers may serve datasets/recipes metadata only; they may not execute.")
     lines.append("")
     for row in report.rows:
         caps = row.capabilities

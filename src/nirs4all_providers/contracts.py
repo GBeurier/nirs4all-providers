@@ -45,7 +45,7 @@ CONTRACT_SCHEMA_IDS: tuple[str, ...] = (
     "provider_descriptor.v1",
     "dataset_card.v2",
     "dataset_manifest.v2",
-    "repository_index.v1",
+    "recipes_index.v2",
     "pipeline_descriptor.v1",
 )
 

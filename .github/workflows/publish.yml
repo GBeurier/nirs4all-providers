@@ -34,10 +34,10 @@ jobs:
 
       - uses: actions/checkout@v7
         with:
-          repository: GBeurier/nirs4all-repository
-          # v0.1.14 (public)
-          ref: 2204ab18adac9648e27719f04c7c612983b57c6f
-          path: nirs4all-repository
+          repository: GBeurier/nirs4all-recipes
+          # v0.3.0
+          ref: 71bfc0b0fbb9fa5cb490682f2f97c5646b481f01
+          path: nirs4all-recipes
 
       - uses: actions/checkout@v7
         with:
@@ -62,7 +62,7 @@ jobs:
           python -m pip install -e ".[dev]"
           python -m pip install --only-binary=:all: \
             "nirs4all-datasets==0.4.0" \
-            "nirs4all-repository==0.1.14" \
+            "nirs4all-recipes==0.3.0" \
             "nirs4all-io==0.4.0" \
             "nirs4all-formats==0.3.1"
           python -m pip install "twine==7.0.0"

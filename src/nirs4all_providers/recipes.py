@@ -1,12 +1,12 @@
-"""PipelineProvider — read client over :mod:`nirs4all_repository` (PROV-002).
+"""PipelineProvider — read client over :mod:`nirs4all_recipes` (PROV-002).
 
 Wraps the real read API verbatim: ``list`` / ``card`` / ``get`` / ``fetch`` plus ``Pipeline.recipe``
 and ``Pipeline.verify``. The provider-level contract names the list lookup ``get_pipeline_list``.
 A resolved pipeline is *served config*, not a runnable object — the consumer runs it elsewhere via
 ``nirs4all.run(pipeline.to_nirs4all(), ...)``;
 ``recipe`` returns that same config in its canonical-JSON form for inspection without bridging to a
-framework. This client has **no** ecosystem write path: authoring and publishing stay in the repository
-repo's own CLI.
+framework. This client has **no** ecosystem write path: authoring and publishing stay in the CLI
+of Recipes.
 """
 from __future__ import annotations
 
@@ -19,11 +19,11 @@ __all__ = ["PipelineProvider"]
 
 
 class PipelineProvider(_BaseProvider):
-    """Thin read client over the ``nirs4all-repository`` pipeline catalogue."""
+    """Thin read client over the ``nirs4all-recipes`` pipeline catalogue."""
 
-    provider_id: ClassVar[str] = "repository"
-    _module: ClassVar[str] = "nirs4all_repository"
-    _extra: ClassVar[str] = "repository"
+    provider_id: ClassVar[str] = "recipes"
+    _module: ClassVar[str] = "nirs4all_recipes"
+    _extra: ClassVar[str] = "recipes"
 
     def __init__(self, *, root: str | None = None, cache_dir: str | None = None, verify: bool = True) -> None:
         super().__init__()
@@ -47,17 +47,17 @@ class PipelineProvider(_BaseProvider):
         )
 
     def get_pipeline_list(self, **filters: Any) -> list[dict[str, Any]]:
-        """List catalogue pipelines (delegates to ``nirs4all_repository.list``)."""
+        """List catalogue pipelines (delegates to ``nirs4all_recipes.list``)."""
         return list(self._require().list(root=self._root, **filters))
 
     def card(self, pipeline_id: str) -> dict[str, Any]:
-        """Return a pipeline's validated descriptor (delegates to ``nirs4all_repository.card``)."""
+        """Return a pipeline's validated descriptor (delegates to ``nirs4all_recipes.card``)."""
         pipeline_id = self._require_identifier(pipeline_id, name="pipeline_id")
         result: dict[str, Any] = self._require().card(pipeline_id, root=self._root)
         return result
 
     def get_pipeline(self, pipeline_id: str, **opts: Any) -> Any:
-        """Resolve a pipeline and return a ``Pipeline`` handle (delegates to ``nirs4all_repository.get``)."""
+        """Resolve a pipeline and return a ``Pipeline`` handle (delegates to ``nirs4all_recipes.get``)."""
         pipeline_id = self._require_identifier(pipeline_id, name="pipeline_id")
         params: dict[str, Any] = {"root": self._root, "cache_dir": self._cache_dir, "verify": self._verify}
         params.update(opts)
@@ -74,7 +74,7 @@ class PipelineProvider(_BaseProvider):
     def get_bundle(self, pipeline_id: str, *, with_artifacts: bool = False) -> Any:
         """Materialise the bundle dir and return its path through the resolved pipeline handle.
 
-        ``nirs4all_repository`` also contains a ``fetch`` submodule.  Importing that
+        ``nirs4all_recipes`` also contains a ``fetch`` submodule.  Importing that
         submodule can replace the package-level ``fetch`` function attribute, so
         resolving through the stable public ``get`` API avoids a Python package-name
         collision while preserving the same materialisation and verification path.

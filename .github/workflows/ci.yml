@@ -41,12 +41,12 @@ jobs:
           ref: main
           path: nirs4all-io
 
-      - name: Check out repository backing
+      - name: Check out recipes backing
         uses: actions/checkout@v7
         with:
-          repository: GBeurier/nirs4all-repository
+          repository: GBeurier/nirs4all-recipes
           ref: main
-          path: nirs4all-repository
+          path: nirs4all-recipes
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -62,7 +62,7 @@ jobs:
           python -m pip install \
             "nirs4all-datasets>=0.3.5" \
             "nirs4all-io>=0.1.6"
-          python -m pip install -e ./nirs4all-repository
+          python -m pip install -e ./nirs4all-recipes
 
       - name: Run providers gate
         env:

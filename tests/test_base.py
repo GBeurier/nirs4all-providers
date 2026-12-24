@@ -35,7 +35,7 @@ def test_capabilities_defaults() -> None:
 def test_all_adapters_satisfy_protocol_structurally() -> None:
     fakes = {
         "nirs4all_datasets": {"__version__": "0"},
-        "nirs4all_repository": {"__version__": "0"},
+        "nirs4all_recipes": {"__version__": "0"},
     }
     with fake_modules(fakes):
         for adapter in (DatasetProvider(), PipelineProvider()):

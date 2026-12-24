@@ -4,7 +4,7 @@ These types are the *only* stable surface a consumer (nirs4all-core, the Studio 
 CLI) needs in order to talk to any provider adapter. They are deliberately dependency-light — pure
 stdlib — so importing this module never drags an optional provider package in.
 
-A provider adapter is a thin client over one ecosystem repo (datasets / repository). It never
+A provider adapter is a thin client over one ecosystem repo (datasets / recipes). It never
 re-implements that repo's logic, never executes ML, and never writes back to the ecosystem. Benchmarks
 and papers stay in their owning repositories rather than being public provider facets here.
 """
@@ -24,7 +24,7 @@ class WriteAccess(StrEnum):
     slice-1 provider performs is into a *local* cache or a caller-chosen output directory.
     """
 
-    NONE = "none"  # no write path at all (the repository read client)
+    NONE = "none"  # no write path at all (the recipes read client)
     LOCAL_CACHE = "local-cache"  # writes only into a local on-disk cache (datasets ``get()``)
     GATED = "gated"  # admin/governance-gated remote write — never reached in this slice
 
@@ -70,7 +70,7 @@ class ProviderPlugin(Protocol):
     """The structural contract every provider adapter satisfies.
 
     Adapters are duck-typed against this protocol; they need not subclass it. ``provider_id`` is a
-    stable string ("datasets" | "repository"). The three methods are total and never raise for an
+    stable string ("datasets" | "recipes"). The three methods are total and never raise for an
     *unavailable* backing — ``health()`` reports the absence instead.
     """
 

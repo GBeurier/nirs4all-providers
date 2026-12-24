@@ -1,4 +1,4 @@
-"""Tests for PipelineProvider delegation and degradation (over a faked nirs4all_repository)."""
+"""Tests for PipelineProvider delegation and degradation (over a faked nirs4all_recipes)."""
 from __future__ import annotations
 
 import pytest
@@ -44,7 +44,7 @@ def _fake(record: list[tuple[object, ...]]) -> dict[str, dict[str, object]]:
         return _FakePipeline(name, verify, record, root=root, with_artifacts=with_artifacts)
 
     return {
-        "nirs4all_repository": {
+        "nirs4all_recipes": {
             "__version__": "1.2.3",
             "list": lambda *, root=None, **filters: [{"root": root, "filters": filters}],
             "card": lambda name, *, root=None: {"name": name, "root": root},
@@ -62,7 +62,7 @@ def test_version_and_health_when_available() -> None:
         assert provider.version() == "1.2.3"
         health = provider.health()
         assert health.available is True
-        assert health.reachable is None  # no network-free probe for the repository client
+        assert health.reachable is None  # no network-free probe for the recipes client
 
 
 def test_capabilities() -> None:
@@ -97,7 +97,7 @@ def test_get_pipeline_list_and_card_forward_filters() -> None:
         assert provider.card("p1") == {"name": "p1", "root": "/repo"}
 
 
-def test_repository_pipeline_contract_serves_list_and_payload_by_id() -> None:
+def test_recipes_pipeline_contract_serves_list_and_payload_by_id() -> None:
     record: list[tuple[object, ...]] = []
     with fake_modules(_fake(record)):
         provider = PipelineProvider(root="/repo", cache_dir="/cache")
@@ -112,7 +112,7 @@ def test_pipeline_lookup_rejects_blank_pipeline_id_before_backing_call() -> None
     record: list[tuple[object, ...]] = []
     with fake_modules(_fake(record)):
         provider = PipelineProvider()
-        with pytest.raises(ValueError, match="repository\\.pipeline_id must be a non-empty string"):
+        with pytest.raises(ValueError, match="recipes\\.pipeline_id must be a non-empty string"):
             provider.get_pipeline("")
     assert record == []
 
@@ -132,7 +132,7 @@ def test_verify_resolves_without_double_verify_then_calls_pipeline_verify() -> N
 
 
 def test_unavailable_backing_degrades() -> None:
-    with hidden_modules("nirs4all_repository"):
+    with hidden_modules("nirs4all_recipes"):
         provider = PipelineProvider()
         assert provider.version() == "unavailable"
         assert provider.health().available is False

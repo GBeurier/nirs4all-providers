@@ -3,7 +3,7 @@
 ## Scope
 
 `nirs4all-providers` is a soft-importing client layer over optional sibling
-packages `nirs4all-datasets` and `nirs4all-repository`.
+packages `nirs4all-datasets` and `nirs4all-recipes`.
 
 Security-relevant properties:
 

@@ -22,13 +22,13 @@ from nirs4all_providers.contracts import (
     provider_descriptor,
 )
 
-_ALL_BACKINGS = ("nirs4all_datasets", "nirs4all_repository")
+_ALL_BACKINGS = ("nirs4all_datasets", "nirs4all_recipes")
 
 _FIXTURE_TO_SCHEMA = {
     "provider_descriptor.example": "provider_descriptor.v1",
     "dataset_card.example": "dataset_card.v2",
     "dataset_manifest.example": "dataset_manifest.v2",
-    "repository_index.example": "repository_index.v1",
+    "recipes_index.example": "recipes_index.v2",
     "pipeline_descriptor.example": "pipeline_descriptor.v1",
 }
 
@@ -53,9 +53,9 @@ def test_fixture_conforms_to_schema(fixture_name: str, schema_id: str) -> None:
     assert iter_contract_errors(instance, schema) == []
 
 
-def test_repository_index_entries_conform_to_entry_defs() -> None:
-    index = load_contract_fixture("repository_index.example")
-    schema = load_contract_schema("repository_index.v1")
+def test_recipes_index_entries_conform_to_entry_defs() -> None:
+    index = load_contract_fixture("recipes_index.example")
+    schema = load_contract_schema("recipes_index.v2")
     entry_schema = schema["$defs"]["pipeline_entry"]
     assert index["pipelines"]
     for pipeline_id, entry in index["pipelines"].items():

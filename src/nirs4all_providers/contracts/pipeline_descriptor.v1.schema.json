@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/GBeurier/nirs4all-ecosystem/schemas/providers/pipeline_descriptor.v1.schema.json",
   "title": "nirs4all Pipeline Descriptor v1",
-  "$comment": "Content contract for a nirs4all-repository pipeline descriptor (pipelines/<id>/descriptor.yaml, schema_version 1), i.e. the value returned by PipelineProvider.card(). Served as YAML in the checkout and mirrored as validated JSON via card(); this schema constrains the JSON form. A resolved descriptor points to a `recipe` artifact (format + path) which the client fetches and verifies; the descriptor is SERVED CONFIG, not a runnable object. Only stable fields are constrained; provenance/evaluation/governance sub-blocks are allowed via additionalProperties:true.",
+  "$comment": "Content contract for a nirs4all-recipes pipeline descriptor (pipelines/<id>/descriptor.yaml, schema_version 1), i.e. the value returned by PipelineProvider.card(). Served as YAML in the checkout and mirrored as validated JSON via card(); this schema constrains the JSON form. A resolved descriptor points to a `recipe` artifact (format + path) which the client fetches and verifies; the descriptor is SERVED CONFIG, not a runnable object. Only stable fields are constrained; provenance/evaluation/governance sub-blocks are allowed via additionalProperties:true.",
   "type": "object",
   "additionalProperties": true,
   "required": ["schema_version", "id", "name", "summary", "framework", "kind", "task", "version", "license", "created_at", "authors", "recipe"],

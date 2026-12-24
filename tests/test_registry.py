@@ -16,12 +16,12 @@ from nirs4all_providers import (
 
 _ALL_BACKINGS = (
     "nirs4all_datasets",
-    "nirs4all_repository",
+    "nirs4all_recipes",
 )
 
 
 def test_provider_ids_are_the_two_public_boundaries() -> None:
-    assert provider_ids() == ("datasets", "repository")
+    assert provider_ids() == ("datasets", "recipes")
 
 
 def test_get_provider_unknown_id_raises_value_error() -> None:
@@ -32,20 +32,20 @@ def test_get_provider_unknown_id_raises_value_error() -> None:
 def test_all_absent_degrades_gracefully() -> None:
     with hidden_modules(*_ALL_BACKINGS):
         assert available_providers() == []
-        caps = provider_capabilities("repository")
+        caps = provider_capabilities("recipes")
         assert isinstance(caps, Capabilities)
         assert caps.executes is False
         with pytest.raises(ProviderUnavailable) as excinfo:
             get_provider("datasets")
         assert "nirs4all-providers[datasets]" in str(excinfo.value)
-        health = provider_health("repository")
+        health = provider_health("recipes")
         assert health.available is False
         assert health.version is None
 
 
 def test_only_installed_extra_is_listed() -> None:
     fake = {"nirs4all_datasets": {"__version__": "7.7.7", "list": lambda root, **f: []}}
-    with hidden_modules("nirs4all_repository"), fake_modules(fake):
+    with hidden_modules("nirs4all_recipes"), fake_modules(fake):
         assert available_providers() == ["datasets"]
         provider = get_provider("datasets")
         assert provider.provider_id == "datasets"
@@ -56,7 +56,7 @@ def test_only_installed_extra_is_listed() -> None:
 
 
 def test_get_provider_forwards_config(tmp_path: object) -> None:
-    with fake_modules({"nirs4all_repository": {"__version__": "0.1.0"}}):
-        provider = get_provider("repository", root=str(tmp_path))
-        assert provider.provider_id == "repository"
+    with fake_modules({"nirs4all_recipes": {"__version__": "0.1.0"}}):
+        provider = get_provider("recipes", root=str(tmp_path))
+        assert provider.provider_id == "recipes"
         assert provider.version() == "0.1.0"

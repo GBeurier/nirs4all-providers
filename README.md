@@ -1,7 +1,7 @@
 # nirs4all-providers
 
 A **dependency-light, soft-importing client layer** over the nirs4all ecosystem's optional
-dataset catalogue and pipeline repository.
+dataset and recipe catalogues.
 
 This package owns **no** NIRS, ML, IO, or parsing logic. Each adapter is a thin, uniform client over
 one sibling repo's real public API, exposed behind a single `ProviderPlugin` contract and discovered
@@ -13,7 +13,7 @@ This is not a second full Python implementation of `nirs4all`. The runtime
 packages published as `nirs4all` in Rust, JavaScript/WASM, R, and
 MATLAB/Octave should keep consuming `nirs4all-core` / `nirs4all-methods` for
 portable logic, and use these neutral provider contracts only when they need
-dataset or repository read access.
+dataset or recipe read access.
 
 > Scope: **read slice.** Publish/upload, benchmark arenas, and paper export/publishing stay outside this
 > package. `to_dataset_package` is present only as a *soft, transparent* bridge to nirs4all-io,
@@ -30,9 +30,9 @@ Install the published provider client package from PyPI:
 ```bash
 python -m pip install nirs4all-providers                # base: contracts + registry only (pure stdlib)
 python -m pip install "nirs4all-providers[datasets]"   # + nirs4all-datasets
-python -m pip install "nirs4all-providers[repository]" # + nirs4all-repository
+python -m pip install "nirs4all-providers[recipes]"    # + nirs4all-recipes
 python -m pip install "nirs4all-providers[io]"         # + optional nirs4all-io package bridge
-python -m pip install "nirs4all-providers[all]"        # datasets + repository + io
+python -m pip install "nirs4all-providers[all]"        # datasets + recipes + io
 ```
 
 For local development from a source checkout:
@@ -42,9 +42,9 @@ git clone https://github.com/GBeurier/nirs4all-providers.git
 cd nirs4all-providers
 python -m pip install .              # base: contracts + registry only (pure stdlib)
 python -m pip install ".[datasets]"  # + nirs4all-datasets
-python -m pip install ".[repository]" # + nirs4all-repository
+python -m pip install ".[recipes]"   # + nirs4all-recipes
 python -m pip install ".[io]"        # + optional nirs4all-io package bridge
-python -m pip install ".[all]"       # datasets + repository + io
+python -m pip install ".[all]"       # datasets + recipes + io
 ```
 
 Each backing is **optional** and soft-imported; install only what you consume. The base install
@@ -57,7 +57,7 @@ owned by backing projects stay explicit, for example `nirs4all-datasets[nirs4all
 ```python
 import nirs4all_providers as providers
 
-providers.provider_ids()        # ('datasets', 'repository')
+providers.provider_ids()        # ('datasets', 'recipes')
 providers.available_providers() # the subset whose extra is installed
 
 # Health never raises, even when the extra is absent:
@@ -78,12 +78,12 @@ sd = datasets.to_spectro_dataset("some_id")  # -> nirs4all SpectroDataset (needs
 | Provider | `provider_id` | Backing | Read methods | Writes |
 |---|---|---|---|---|
 | `DatasetProvider` | `datasets` | `nirs4all-datasets` | `list_datasets` · `card` · `get_dataset` · `retrieve_dataset` · `to_spectro_dataset` · `to_dataset_package` · `describe_dataset_package` | local cache (via `get()` / `retrieve()`) |
-| `PipelineProvider` | `repository` | `nirs4all-repository` | `get_pipeline_list` · `card` · `get_pipeline` · `get_bundle` · `verify` | none |
+| `PipelineProvider` | `recipes` | `nirs4all-recipes` | `get_pipeline_list` · `card` · `get_pipeline` · `get_bundle` · `verify` | none |
 
 Every adapter also exposes the contract trio: `provider_id`, `version()`, `health()`, `capabilities()`.
 
 Lookup methods validate their identifiers before delegating. Use dataset ids with `DatasetProvider`
-methods, repository pipeline ids from `PipelineProvider.get_pipeline_list()` rows with repository
+methods, recipe ids from `PipelineProvider.get_pipeline_list()` rows with its
 `get_pipeline()`.
 
 Benchmarks are consumed through `nirs4all-benchmarks` itself, where Arena stores, score ledgers, and
@@ -105,7 +105,7 @@ for either domain.
 ## Neutral contracts (multi-language)
 
 This Python package is **one conformant client** of a language-neutral provider contract — not the
-definition of it. The read slice (datasets · repository) is fundamentally a set of **static content
+definition of it. The read slice (datasets · recipes) is fundamentally a set of **static content
 artifacts** (a catalogue index, identity cards, per-file SHA-256 fetch manifests, descriptors, recipes)
 served over HTTPS/DOI and integrity-verified. None of that requires Python, so R / JS-WASM / Rust clients
 reach the same data by **porting the schemas + a thin fetcher**, never by depending on this package.
@@ -123,7 +123,7 @@ mirrored **byte-identically** here under [`src/nirs4all_providers/contracts/`](.
 | `provider_descriptor.v1` | neutral `{provider_id, version, health, capabilities}` a client emits | `provider_id`/`version()`/`health()`/`capabilities()` |
 | `dataset_card.v2` | dataset identity/metadata card | `DatasetProvider.card` / `list_datasets` |
 | `dataset_manifest.v2` | per-file SHA-256 fetch manifest | dataset byte acquisition |
-| `repository_index.v1` | pipeline catalogue index | `PipelineProvider.get_pipeline_list` |
+| `recipes_index.v2` | recipe catalogue index | `PipelineProvider.get_pipeline_list` |
 | `pipeline_descriptor.v1` | pipeline descriptor/card | `PipelineProvider.card` |
 
 ```python
@@ -202,7 +202,7 @@ This gate is intentionally stricter than the hermetic unit suite. It fails when 
 extra is absent and reports the exact install hint, so a release environment cannot get a false green
 from skipped sibling conformance. It also fails if any provider advertises execution through
 `Capabilities.executes` or an execution-like served method. The only allowed boundary is serving
-dataset/repository metadata and config; runtime execution, benchmark proof, and paper export stay with
+dataset/recipe metadata and config; runtime execution, benchmark proof, and paper export stay with
 their owning packages.
 
 For a local nirs4all workspace, use the sibling harness:
@@ -215,7 +215,7 @@ nirs4all-providers-local-release-gate --workspace-root /path/to/nirs4all
 python -m nirs4all_providers.local_release_gate --workspace-root /path/to/nirs4all --dependency-path /path/to/.venv
 ```
 
-The harness verifies that `nirs4all-datasets` and `nirs4all-repository` each expose a real
+The harness verifies that `nirs4all-datasets` and `nirs4all-recipes` each expose a real
 `src/<module>/__init__.py`, prepends those source paths, then runs the same strict release gate.
 Existing dependency paths may be supplied with repeated `--dependency-path`
 flags or `NIRS4ALL_PROVIDERS_LOCAL_DEPENDENCY_PATHS` (using the platform path separator); venv roots are

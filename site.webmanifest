@@ -1,7 +1,7 @@
 {
   "name": "nirs4all-providers",
   "short_name": "Providers",
-  "description": "Provider adapters for nirs4all datasets and pipeline repositories.",
+  "description": "Provider adapters for nirs4all datasets and recipes.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f7fbf8",

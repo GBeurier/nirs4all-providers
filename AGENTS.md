@@ -6,7 +6,7 @@ Providers owns neutral contracts, soft-import discovery, typed health/availabili
 
 No network calls originate in this layer; backing `get()`/`retrieve()` may fetch and update their owner-managed local cache. Distinguish those cache writes from service writes: no ecosystem write-back, publish/upload, execution, parsing, dataset assembly or NIRS/ML numerics here. IO package bridges forward the public IO entrypoint transparently, including its typed refusal; other languages consume neutral artifacts and their own Core/Methods runtime, not a Python shim.
 
-Health distinguishes import availability from an optional network-free reachability probe. Keep provider capabilities separate from controller capabilities and served-artifact portability references; release gates refuse execution-like capabilities. Preserve the read-only dataset/repository identifiers and public owner APIs; no fallback provider aliases for benchmarks or papers.
+Health distinguishes import availability from an optional network-free reachability probe. Keep provider capabilities separate from controller capabilities and served-artifact portability references; release gates refuse execution-like capabilities. Preserve the read-only dataset/recipe identifiers and public owner APIs; no fallback provider aliases for benchmarks or papers.
 
 ## Contracts and gates
 

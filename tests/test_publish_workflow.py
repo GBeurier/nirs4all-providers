@@ -16,21 +16,21 @@ def test_release_backings_are_immutable_and_io_is_exact() -> None:
     for commit in (
         "5cfeeb10b73961d6be698b7f752d047bfd57300c",
         "74bd2c6a21d344771efa0c23695216e667daba6b",
-        "2204ab18adac9648e27719f04c7c612983b57c6f",
+        "71bfc0b0fbb9fa5cb490682f2f97c5646b481f01",
         "89f191396772c71379e7ad788f29f30472369498",
         "c1c3cdfa0e394ef696c56ac65bfabdef1b65a468",
     ):
         assert f"ref: {commit}" in text
     for requirement in (
         "nirs4all-datasets==0.4.0",
-        "nirs4all-repository==0.1.14",
+        "nirs4all-recipes==0.3.0",
         "nirs4all-io==0.4.0",
         "nirs4all-formats==0.3.1",
     ):
         assert f'"{requirement}"' in text
     assert "python -m pip install --only-binary=:all:" in text
     assert "-e ./nirs4all-datasets" not in text
-    assert "-e ./nirs4all-repository" not in text
+    assert "-e ./nirs4all-recipes" not in text
     assert "python -m nirs4all_providers.release_gate --json" in text
     assert "nirs4all_providers.local_release_gate" not in text
     assert "ref: main" not in text

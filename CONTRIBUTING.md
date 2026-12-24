@@ -9,7 +9,7 @@ boundary.
 - `nirs4all-providers` owns contracts, soft-import discovery, typed health
   reporting, and thin adapter facades only.
 - Do not reimplement dataset assembly, NIRS numerics, parsing, benchmark
-  execution, or repository publication logic here.
+  execution, or recipe publication logic here.
 - Keep the read-slice boundary intact: serve, plan, or export metadata only.
   Runtime execution belongs in the backing packages or runtime/cluster layers.
 
@@ -65,7 +65,7 @@ package keeps the neutral provider contracts and fixtures under
 
 Backing packages from other nirs4all repositories accept every patch of one
 tested minor series, `>=X.Y[.Z],<X.(Y+1)`: `nirs4all-datasets>=0.4,<0.5`,
-`nirs4all-repository>=0.1,<0.2` and `nirs4all-io>=0.4,<0.5`. A patch floor is
+`nirs4all-recipes>=0.3,<0.4` and `nirs4all-io>=0.4,<0.5`. A patch floor is
 allowed when a fix or feature from that patch is required; moving to a new
 minor series is an explicit, tested decision. Exact versions live in lockfiles
 and in the release workflow's installed cohort

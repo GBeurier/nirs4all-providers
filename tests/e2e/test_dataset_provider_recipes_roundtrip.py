@@ -88,17 +88,17 @@ def _write_execution_dataset_csv(path: Path, dataset: dict[str, Any]) -> None:
     path.write_text("\n".join(rows) + "\n", encoding="utf-8")
 
 
-def test_dataset_provider_repository_roundtrip(artifacts_dir: Path) -> None:
+def test_dataset_provider_recipes_roundtrip(artifacts_dir: Path) -> None:
     datasets_root = WORKSPACE_ROOT / "nirs4all-datasets"
-    repository_root = WORKSPACE_ROOT / "nirs4all-repository"
+    recipes_root = WORKSPACE_ROOT / "nirs4all-recipes"
 
     dataset_provider = DatasetProvider(root=str(datasets_root))
-    pipeline_provider = PipelineProvider(root=str(repository_root))
+    pipeline_provider = PipelineProvider(root=str(recipes_root))
 
     descriptor_schema = load_contract_schema("provider_descriptor.v1")
     provider_descriptors = {
         "datasets": provider_descriptor(dataset_provider),
-        "repository": provider_descriptor(pipeline_provider),
+        "recipes": provider_descriptor(pipeline_provider),
     }
     for provider_id, descriptor in provider_descriptors.items():
         errors = iter_contract_errors(descriptor, descriptor_schema)
@@ -120,8 +120,8 @@ def test_dataset_provider_repository_roundtrip(artifacts_dir: Path) -> None:
     assert package_summary["name"] == "provider-roundtrip"
     assert package_summary["n_sources"] >= 1
 
-    repository_rows = pipeline_provider.get_pipeline_list(kind="recipe")
-    pipeline_ids = {row["id"] for row in repository_rows}
+    recipes_rows = pipeline_provider.get_pipeline_list(kind="recipe")
+    pipeline_ids = {row["id"] for row in recipes_rows}
     assert PIPELINE_ID in pipeline_ids
 
     descriptor = pipeline_provider.card(PIPELINE_ID)
@@ -139,13 +139,13 @@ def test_dataset_provider_repository_roundtrip(artifacts_dir: Path) -> None:
     assert bundle_path.is_dir()
     assert (bundle_path / descriptor["recipe"]["path"]).is_file()
 
-    repository_index = json.loads((repository_root / "catalog" / "index.json").read_text(encoding="utf-8"))
-    index_errors = iter_contract_errors(repository_index, load_contract_schema("repository_index.v1"))
-    assert index_errors == [], f"repository index contract errors: {index_errors}"
-    assert PIPELINE_ID in repository_index["pipelines"]
+    recipes_index = json.loads((recipes_root / "catalog" / "index.json").read_text(encoding="utf-8"))
+    index_errors = iter_contract_errors(recipes_index, load_contract_schema("recipes_index.v2"))
+    assert index_errors == [], f"recipes index contract errors: {index_errors}"
+    assert PIPELINE_ID in recipes_index["pipelines"]
 
     resolution = {
-        "schema_version": "n4a.e2e.provider-repository-roundtrip/v1",
+        "schema_version": "n4a.e2e.provider-recipes-roundtrip/v1",
         "workspace_root": str(WORKSPACE_ROOT),
         "providers": provider_descriptors,
         "dataset": {
@@ -160,21 +160,21 @@ def test_dataset_provider_repository_roundtrip(artifacts_dir: Path) -> None:
             "execution_dataset_csv": str(csv_path),
             "execution_dataset_csv_sha256": hashlib.sha256(csv_path.read_bytes()).hexdigest(),
         },
-        "repository": {
-            "catalog_count": len(repository_index["pipelines"]),
+        "recipes": {
+            "catalog_count": len(recipes_index["pipelines"]),
             "pipeline_id": PIPELINE_ID,
             "pipeline_present": True,
             "descriptor": descriptor,
             "bundle_path": str(bundle_path),
             "recipe_sha256": _sha256_json(recipe),
-            "index_entry": repository_index["pipelines"][PIPELINE_ID],
+            "index_entry": recipes_index["pipelines"][PIPELINE_ID],
         },
         "contracts": {
             "provider_descriptor_v1": "passed",
-            "repository_index_v1": "passed",
+            "recipes_index_v1": "passed",
         },
     }
 
     _write_json(artifacts_dir / "provider-resolution.json", resolution)
-    _write_json(artifacts_dir / "repository-index.json", repository_index)
-    _write_json(artifacts_dir / "repository-pipeline.n4a.json", recipe)
+    _write_json(artifacts_dir / "recipes-index.json", recipes_index)
+    _write_json(artifacts_dir / "recipes-pipeline.n4a.json", recipe)

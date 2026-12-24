@@ -7,7 +7,7 @@ Two layers:
   match the adapters, and ``provider_health`` must report the right shape whether a backing is faked-in
   or hidden. No backing package is needed.
 
-* **Real-API conformance** — grounded in the *actual* ``nirs4all-datasets`` / ``-repository`` public
+* **Real-API conformance** — grounded in the *actual* ``nirs4all-datasets`` / ``-recipes`` public
   APIs. Each is guarded by ``pytest.importorskip``: where the matching extra is installed it asserts the
   backing still exposes exactly the callables and keyword parameters the adapter delegates to (so an
   upstream rename breaks *here*, loudly, instead of at a user's call site); where the extra is absent the
@@ -33,13 +33,13 @@ from nirs4all_providers import (
 
 _ADAPTERS = {
     "datasets": DatasetProvider,
-    "repository": PipelineProvider,
+    "recipes": PipelineProvider,
 }
 
 # Minimal fakes: just enough for the availability/reachability probes to run without a real backing.
 _FAKE_BACKINGS = {
     "nirs4all_datasets": {"__version__": "1", "list": lambda root, **f: []},
-    "nirs4all_repository": {"__version__": "1"},
+    "nirs4all_recipes": {"__version__": "1"},
 }
 
 
@@ -120,16 +120,16 @@ def test_conformance_datasets_real_api() -> None:
     assert hasattr(mod.NirsDataset, "to_nirs4all")
 
 
-def test_conformance_repository_real_api() -> None:
-    mod = pytest.importorskip("nirs4all_repository")
+def test_conformance_recipes_real_api() -> None:
+    mod = pytest.importorskip("nirs4all_recipes")
     for name in ("list", "card", "get", "fetch"):
-        assert callable(getattr(mod, name, None)), f"nirs4all_repository.{name} missing"
+        assert callable(getattr(mod, name, None)), f"nirs4all_recipes.{name} missing"
     for fn_name in ("get", "fetch"):
         params = inspect.signature(getattr(mod, fn_name)).parameters
         for kw in ("root", "cache_dir", "verify", "with_artifacts"):
-            assert kw in params, f"nirs4all_repository.{fn_name} lost keyword {kw!r}"
+            assert kw in params, f"nirs4all_recipes.{fn_name} lost keyword {kw!r}"
     list_params = inspect.signature(mod.list).parameters
     for kw in ("framework", "task", "tag", "kind", "trust", "root"):
-        assert kw in list_params, f"nirs4all_repository.list lost filter {kw!r}"
+        assert kw in list_params, f"nirs4all_recipes.list lost filter {kw!r}"
     for method in ("recipe", "verify", "to_nirs4all"):
         assert callable(getattr(mod.Pipeline, method, None)), f"Pipeline.{method} missing"

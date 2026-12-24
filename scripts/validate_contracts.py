@@ -28,7 +28,7 @@ _FIXTURE_TO_SCHEMA = {
     "provider_descriptor.example": "provider_descriptor.v1",
     "dataset_card.example": "dataset_card.v2",
     "dataset_manifest.example": "dataset_manifest.v2",
-    "repository_index.example": "repository_index.v1",
+    "recipes_index.example": "recipes_index.v2",
     "pipeline_descriptor.example": "pipeline_descriptor.v1",
 }
 

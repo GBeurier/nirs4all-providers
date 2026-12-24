@@ -47,7 +47,7 @@ class _Sibling:
 
 _SIBLINGS = (
     _Sibling("datasets", "nirs4all-datasets", "nirs4all_datasets"),
-    _Sibling("repository", "nirs4all-repository", "nirs4all_repository"),
+    _Sibling("recipes", "nirs4all-recipes", "nirs4all_recipes"),
 )
 
 
@@ -480,7 +480,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--workspace-root",
         help=(
-            "workspace containing nirs4all-datasets, nirs4all-repository, "
+            "workspace containing nirs4all-datasets, nirs4all-recipes, "
             "and any explicit dependency paths needed by those packages"
         ),
     )

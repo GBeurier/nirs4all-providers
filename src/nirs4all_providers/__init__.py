@@ -1,8 +1,8 @@
 """nirs4all-providers — dependency-light, soft-importing clients over the ecosystem's optional
-dataset catalogue and pipeline repository.
+dataset and recipe catalogues.
 
 The package owns *no* NIRS, ML, IO, or parsing logic. Each adapter is a thin, uniform client over one
-sibling repo's real public API (``nirs4all-datasets`` / ``nirs4all-repository``), exposed behind the
+sibling repo's real public API (``nirs4all-datasets`` / ``nirs4all-recipes``), exposed behind the
 :class:`ProviderPlugin` contract and discovered through the soft-import :func:`get_provider`. Providers
 are **not** controllers and never execute ML or write back to the ecosystem.
 
@@ -23,10 +23,10 @@ from .contracts import (
     provider_descriptor,
 )
 from .datasets import DatasetPackageCapability, DatasetProvider
+from .recipes import PipelineProvider
 from .registry import available_providers, get_provider, provider_capabilities, provider_health, provider_ids
-from .repository import PipelineProvider
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "CONTRACT_SCHEMA_IDS",

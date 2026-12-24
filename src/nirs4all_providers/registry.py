@@ -16,7 +16,7 @@ from typing import Any
 from ._softimport import ProviderUnavailable, soft_import
 from .base import Capabilities, Health, ProviderPlugin
 from .datasets import DatasetProvider
-from .repository import PipelineProvider
+from .recipes import PipelineProvider
 
 __all__ = ["available_providers", "get_provider", "provider_capabilities", "provider_health", "provider_ids"]
 
@@ -35,7 +35,7 @@ _REGISTRY: dict[str, _Spec] = {
     spec.provider_id: spec
     for spec in (
         _Spec("datasets", "nirs4all_datasets", "datasets", DatasetProvider),
-        _Spec("repository", "nirs4all_repository", "repository", PipelineProvider),
+        _Spec("recipes", "nirs4all_recipes", "recipes", PipelineProvider),
     )
 }
 

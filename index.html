@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>nirs4all-providers</title>
-  <meta name="description" content="Provider adapters for nirs4all datasets and pipeline repositories.">
+  <meta name="description" content="Provider adapters for nirs4all datasets and recipes.">
   <link rel="canonical" href="https://gbeurier.github.io/nirs4all-providers/">
   <link rel="icon" href="assets/brand/favicon.ico">
   <link rel="manifest" href="site.webmanifest">
@@ -286,7 +286,7 @@
       <div class="wrap hero-grid">
         <div>
           <h1>Provider contracts for NIRS workflows.</h1>
-          <p class="lead">A typed adapter layer that lets core tools discover datasets and pipeline repositories without taking ownership of those projects.</p>
+          <p class="lead">A typed adapter layer that lets core tools discover datasets and recipes without taking ownership of those projects.</p>
           <div class="actions">
             <a class="button primary" href="https://github.com/GBeurier/nirs4all-providers">View source</a>
             <a class="button" href="#install">Source install</a>
@@ -296,7 +296,7 @@
           <h2>Provider boundary</h2>
           <div class="flow">
             <div><strong>datasets</strong><span>Expose catalog cards and loadable references from nirs4all-datasets and nirs4all-io.</span></div>
-            <div><strong>repository</strong><span>Expose versioned pipeline descriptors without fitting or mutating results.</span></div>
+            <div><strong>recipes</strong><span>Expose versioned pipeline descriptors without fitting or mutating results.</span></div>
           </div>
         </aside>
       </div>
@@ -325,7 +325,7 @@
         <p>The provider client is published on PyPI. Install the base contracts only, or add the optional read-side bridges you need.</p>
         <pre class="code"><code>python -m pip install nirs4all-providers
 python -m pip install "nirs4all-providers[datasets]"
-python -m pip install "nirs4all-providers[repository]"
+python -m pip install "nirs4all-providers[recipes]"
 python -m pip install "nirs4all-providers[io]"
 nirs4all-providers-release-gate --help</code></pre>
       </div>

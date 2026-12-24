@@ -13,7 +13,7 @@
       "minimum": 1
     },
     "provider_id": {
-      "$comment": "Stable provider identifier. The public provider facets are datasets|repository; benchmarks and papers remain in their owning repositories.",
+      "$comment": "Stable provider identifier. The public provider facets are datasets|recipes; benchmarks and papers remain in their owning repositories.",
       "type": "string"
     },
     "version": {
