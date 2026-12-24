@@ -22,7 +22,7 @@ def test_release_backings_are_immutable_and_io_is_exact() -> None:
     ):
         assert f"ref: {commit}" in text
     for requirement in (
-        "nirs4all-datasets==0.4.0",
+        "nirs4all-datasets==0.5.0",
         "nirs4all-recipes==0.3.0",
         "nirs4all-io==0.8.0",
         "nirs4all-formats==0.5.1",

@@ -23,3 +23,5 @@ names are refused.
 `PipelineProvider` keeps its name and its methods.
 
 The `io` extra accepts `nirs4all-io>=0.8,<0.9`, in place of `>=0.4,<0.5`.
+
+The `datasets` extra accepts `nirs4all-datasets>=0.5,<0.6`, in place of `>=0.4,<0.5`.

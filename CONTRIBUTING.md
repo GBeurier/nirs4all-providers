@@ -64,7 +64,7 @@ package keeps the neutral provider contracts and fixtures under
 `src/nirs4all_providers/contracts/` unchanged.
 
 Backing packages from other nirs4all repositories accept every patch of one
-tested minor series, `>=X.Y[.Z],<X.(Y+1)`: `nirs4all-datasets>=0.4,<0.5`,
+tested minor series, `>=X.Y[.Z],<X.(Y+1)`: `nirs4all-datasets>=0.5,<0.6`,
 `nirs4all-recipes>=0.3,<0.4` and `nirs4all-io>=0.8,<0.9`. A patch floor is
 allowed when a fix or feature from that patch is required; moving to a new
 minor series is an explicit, tested decision. Exact versions live in lockfiles
