@@ -21,3 +21,5 @@ names are refused.
 | Boundary in the release gate report | `providers-serve-datasets-repository-only` | `providers-serve-datasets-recipes-only` |
 
 `PipelineProvider` keeps its name and its methods.
+
+The `io` extra accepts `nirs4all-io>=0.8,<0.9`, in place of `>=0.4,<0.5`.

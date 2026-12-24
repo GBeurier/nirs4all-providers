@@ -63,8 +63,8 @@ jobs:
           python -m pip install --only-binary=:all: \
             "nirs4all-datasets==0.4.0" \
             "nirs4all-recipes==0.3.0" \
-            "nirs4all-io==0.4.0" \
-            "nirs4all-formats==0.3.1"
+            "nirs4all-io==0.8.0" \
+            "nirs4all-formats==0.5.1"
           python -m pip install "twine==7.0.0"
 
       - name: Verify release tag matches package version
