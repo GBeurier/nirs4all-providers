@@ -25,7 +25,7 @@ def test_release_backings_are_immutable_and_io_is_exact() -> None:
         "nirs4all-datasets==0.5.0",
         "nirs4all-recipes==0.3.0",
         "nirs4all-io==0.8.0",
-        "nirs4all-formats==0.5.1",
+        "nirs4all-formats==0.6.0",
     ):
         assert f'"{requirement}"' in text
     assert "python -m pip install --only-binary=:all:" in text
