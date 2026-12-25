@@ -22,6 +22,10 @@ names are refused.
 
 `PipelineProvider` keeps its name and its methods.
 
+`nirs4all_providers.server` is new: `push_archive`, `push_results`, `fetch_archive`, `pull_scores` and
+`pull_public_scores` come from the Python package `nirs4all`, which no longer has them. The arguments and
+the replies are the same.
+
 The `io` extra accepts `nirs4all-io>=0.8,<0.9`, in place of `>=0.4,<0.5`.
 
 The `datasets` extra accepts `nirs4all-datasets>=0.5,<0.6`, in place of `>=0.4,<0.5`.

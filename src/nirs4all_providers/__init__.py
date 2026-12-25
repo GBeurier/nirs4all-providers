@@ -6,9 +6,10 @@ sibling repo's real public API (``nirs4all-datasets`` / ``nirs4all-recipes``), e
 :class:`ProviderPlugin` contract and discovered through the soft-import :func:`get_provider`. Providers
 are **not** controllers and never execute ML or write back to the ecosystem.
 
-Read slice only: no publish/upload and no benchmark or paper facade. Benchmarks and papers stay in
-their owning repositories. The optional DatasetPackage bridge delegates to nirs4all-io and never
-writes back.
+The providers only read: no publish/upload and no benchmark or paper facade. Benchmarks and papers stay
+in their owning repositories. :mod:`nirs4all_providers.server` holds the functions that send archives and
+results to a nirs4all server and read them back; it is not a provider. The optional DatasetPackage
+bridge delegates to nirs4all-io and never writes back.
 """
 from __future__ import annotations
 

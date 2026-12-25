@@ -7,7 +7,8 @@ This package owns **no** NIRS, ML, IO, or parsing logic. Each adapter is a thin,
 one sibling repo's real public API, exposed behind a single `ProviderPlugin` contract and discovered
 through soft-import. When a backing extra is not installed, the provider degrades to
 `health().available == False` instead of failing at import time. Providers are **not** controllers and
-never execute ML or write back to the ecosystem.
+never execute ML or write back to the ecosystem. Only the functions of
+[`nirs4all_providers.server`](#send-to-a-nirs4all-server) send something, when you call them.
 
 This is not a second full Python implementation of `nirs4all`. The runtime
 packages published as `nirs4all` in Rust, JavaScript/WASM, R, and
@@ -15,7 +16,7 @@ MATLAB/Octave should keep consuming `nirs4all-core` / `nirs4all-methods` for
 portable logic, and use these neutral provider contracts only when they need
 dataset or recipe read access.
 
-> Scope: **read slice.** Publish/upload, benchmark arenas, and paper export/publishing stay outside this
+> Scope: **read slice** for the providers. Benchmark arenas and paper export/publishing stay outside this
 > package. `to_dataset_package` is present only as a *soft, transparent* bridge to nirs4all-io,
 > forwarding to the io entrypoint verbatim and returning a typed availability/refusal when the optional
 > io bridge is absent or too old.
@@ -166,8 +167,34 @@ only when the ecosystem checkout lives somewhere else.
   or duplicate its read-client glue in the wrong layer.
 - No adapter re-implements `nirs4all` / `nirs4all-io` / `nirs4all-methods`. `nirs4all-io` remains the
   dataset-assembly owner; package methods delegate to nirs4all-io and do not assemble packages here.
-- No network calls originate in this layer, and no ecosystem write-back is performed.
+- No network calls originate in the providers, and they write nothing back to the ecosystem.
 - `nirs4all-drafts` / `nirs4all-lab` are private and out of scope.
+
+## Send to a nirs4all server
+
+The functions of `nirs4all_providers.server` are thin wrappers over an authenticated nirs4all
+server. They are not a provider: only a direct call sends something. Their clients are optional and
+imported only when called: the server client (`pip install "nirs4all-server[client]"`) and, for Arena
+ingestion and public score reads, `nirs4all-benchmarks`. A missing client raises `ImportError` naming it.
+
+| Function | Behavior |
+|----------|----------|
+| `push_archive(path, url, token=None, *, token_file=None, actions=None)` | Uploads an existing `.n4a` byte for byte. Without `actions` the server only stores it and asks Core to inspect it. |
+| `push_results(result, url, token=None, *, ingest=None, actions=None, **export_options)` | Store-only by default: writes the result's complete model archive with `result.export(...)` and uploads it, with no Arena ingestion. `ingest="arena"` is the explicit opt-in: Arena's adapter writes a weights-free score evidence archive and `arena.export.v2` ingest actions are requested (`context=` and `collection=` apply only there; explicit `actions` replace the defaults). |
+| `fetch_archive(artifact_id, destination, url, token=None)` | Downloads an original archive to a new path, verified by SHA-256 and size. |
+| `pull_scores(url, token=None, *, mode="observations", execution_hash=None, **filters)` | Reads private Arena observations, the ranked leaderboard (`mode="leaderboard"`) or one run. |
+| `pull_public_scores(url, publication_id)` | Reads one public Arena run through Arena's public reader. |
+
+The token comes from `token`, `token_file` or `NIRS4ALL_PROJECT_TOKEN`, as resolved by
+the server client. A model archive can contain fitted state and training data.
+
+```python
+from nirs4all_providers import server
+
+reply = server.push_results(result, "https://server.example", token_file="project.token")
+# Arena ingestion only on request
+reply = server.push_results(result, "https://server.example", ingest="arena", context=context)
+```
 
 ## Develop
 
