@@ -55,6 +55,21 @@ owned by backing projects stay explicit, for example `nirs4all-datasets[nirs4all
 
 ## Use
 
+Run a recipe of the catalogue on a dataset of the catalogue, with
+`pip install "nirs4all-providers[all]" "nirs4all>=1.11,<1.12"`:
+
+```python
+import nirs4all
+import nirs4all_providers as providers
+
+recipe = providers.get_provider("recipes").get_pipeline("core_portable_snv_savgol_pls")
+dataset = providers.get_provider("datasets").get_dataset("dryad_walnut_moisture_nir_manual")
+result = nirs4all.run(recipe.to_nirs4all(), dataset)
+print(result.cv_best_score)     # RMSE of the validation rows
+```
+
+The first call downloads the dataset from its origin. The functions of the package:
+
 ```python
 import nirs4all_providers as providers
 
@@ -63,7 +78,7 @@ providers.available_providers() # the subset whose extra is installed
 
 # Health never raises, even when the extra is absent:
 providers.provider_health("datasets")
-# Health(provider_id='datasets', available=True, reachable=True, version='0.3.5', detail=None)
+# Health(provider_id='datasets', available=True, reachable=True, version='0.5.0', detail=None)
 
 # Get a typed adapter (raises ProviderUnavailable with a clear pip hint if the extra is missing):
 datasets = providers.get_provider("datasets", root="/path/to/catalogue")
