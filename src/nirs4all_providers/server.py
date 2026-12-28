@@ -109,7 +109,7 @@ def push_results(
         actions: Explicit destination actions. Store-only by default; with ``ingest="arena"`` they replace the
             default ingest actions.
         timeout: Network timeout in seconds per operation.
-        **export_options: Store-only path: forwarded to ``result.export`` (for example ``chain_id``).
+        **export_options: Store-only path: forwarded to ``result.export`` (for example ``source=result.best``).
 
     Returns:
         Same shape as :func:`push_archive`.

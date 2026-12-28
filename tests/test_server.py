@@ -193,11 +193,11 @@ def test_push_results_defaults_to_store_only_without_arena(fake_client, monkeypa
     _forbid_benchmarks(monkeypatch)
     result = _ExportableResult()
 
-    reply = server.push_results(result, "https://store.example.test", "token", chain_id="best")
+    reply = server.push_results(result, "https://store.example.test", "token", source={"variant_id": "best"})
 
     assert calls == [("upload", "result.n4a", b"model-archive")]
     assert reply == {"artifact": {"artifact_id": "f" * 64}, "receipts": []}
-    assert result.options == {"chain_id": "best"}
+    assert result.options == {"source": {"variant_id": "best"}}
     assert opened == [("https://store.example.test", "token", None, 600.0)]
 
 
@@ -264,7 +264,7 @@ def test_explicit_arena_ingest_with_empty_actions_stores_only(fake_client, arena
 
 
 @pytest.mark.parametrize(("options", "message"), [
-    ({"chain_id": "best"}, "does_not_accept_model_export_options"),
+    ({"source": {"variant_id": "best"}}, "does_not_accept_model_export_options"),
     ({"collection": "Bad Name"}, "invalid_arena_collection"),
 ])
 def test_arena_ingest_refuses_invalid_options_before_network(fake_client, arena_adapter, options, message):
