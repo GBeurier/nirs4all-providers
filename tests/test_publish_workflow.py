@@ -14,11 +14,11 @@ def _workflow_text() -> str:
 def test_release_backings_are_immutable_and_io_is_exact() -> None:
     text = _workflow_text()
     for commit in (
-        "5cfeeb10b73961d6be698b7f752d047bfd57300c",
-        "74bd2c6a21d344771efa0c23695216e667daba6b",
-        "71bfc0b0fbb9fa5cb490682f2f97c5646b481f01",
-        "89f191396772c71379e7ad788f29f30472369498",
-        "c1c3cdfa0e394ef696c56ac65bfabdef1b65a468",
+        "b6f9acf53f7c0e5d060d29449f661d57bf20f464",
+        "486b7b19d4069cd7fc6fe3eb107ceee89ff45464",
+        "03d9ef07bf4b8f4470e5905d18cf6e95464047dd",
+        "58341c932117d5ed1738ffb1483fa0c11b3d857a",
+        "52b8e3471e75ba197cfaa2257210d21953c3bfe8",
     ):
         assert f"ref: {commit}" in text
     for requirement in (

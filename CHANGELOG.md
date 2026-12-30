@@ -4,7 +4,7 @@ All notable changes to `nirs4all-providers` are documented here. The format foll
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versions are described in the
 [GitHub releases](https://github.com/GBeurier/nirs4all-providers/releases).
 
-## [0.4.0] - Unreleased
+## [0.4.0] - 2026-12-30
 
 `nirs4all-repository` is now `nirs4all-recipes`. The provider of the recipes follows, and the old
 names are refused.
